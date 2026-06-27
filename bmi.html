@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fa">
+
+<head>
+    <link rel="stylesheet" href="css/bmi-style.css">
+
+    <meta charset="UTF-8">
+    <title>محاسبه شاخص توده بدنی (BMI)</title>
+
+</head>
+
+<body>
+    <div class="particles"></div>
+    <div id="clockBox">
+        <div id="shamsiDate"></div>
+        <div id="miladiDate"></div>
+        <div id="clock"></div>
+    </div>
+
+    <div class="box">
+        <h3 style="text-align:center">محاسبه شاخص توده بدنی محمدنجفی🥇 (BMI)</h3>
+
+        <div class="form-center">
+            <label>سن:</label>
+            <select id="ageGroup">
+        <option value="under19">زیر 19 سال</option>
+        <option value="above19">بالای 19 سال</option>
+    </select>
+
+            <label>قد (cm):</label>
+            <input type="number" id="height">
+
+            <label>وزن (kg):</label>
+            <input type="number" id="weight">
+            <button onclick="calculateBMI()" style="margin-top:20px; width:65%;">محاسبه BMI</button>
+        </div>
+
+        <div class="result" id="bmiResult"></div>
+
+        <div style="text-align:center; margin-top:20px;">
+            <button class="link-btn" onclick="window.location.href='index.html'">
+        بازگشت به تبدیل تاریخ
+    </button>
+        </div>
+    </div>
+    <script src="js/bmi-scrip.js"></script>
+</body>
+
+</html>

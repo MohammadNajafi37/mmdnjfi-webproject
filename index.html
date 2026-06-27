@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fa">
+
+<head>
+    <meta charset="UTF-8">
+    <title>تاریخ و رویدادهای تاریخی حرفه‌ای</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="particles"></div>
+    <div id="currentDateTime" class="date-time-display"></div>
+
+    <div class="box">
+        <h3 style="text-align:center">تبدیل و تحلیل تاریخ محمدنجفی😎🤞🏻</h3>
+
+        <div class="tab">
+            <button class="tab-btn active" onclick="showTab('convert', this)">تبدیل تاریخ</button>
+            <button class="tab-btn" onclick="showTab('diff', this)">اختلاف زمان</button>
+            <button class="tab-btn" onclick="showTab('events', this)">رویدادهای تاریخی</button>
+        </div>
+
+        <!-- تب تبدیل -->
+        <div id="convert-tab" class="tab-content">
+            <h4>تاریخ ورودی:</h4>
+            <label>نوع تاریخ:</label>
+            <select id="typeC">
+    <option value="j">شمسی</option>
+    <option value="g">میلادی</option>
+    <option value="h">قمری</option>
+</select>
+            <label>سال:</label><input type="number" id="yC" maxlength="4" oninput="if(this.value.length>4)this.value=this.value.slice(0,4)">
+            <label>ماه:</label><input type="number" id="mC">
+            <label>روز:</label><input type="number" id="dC">
+            <button onclick="convertSingle()">تبدیل</button>
+            <div class="result" id="outC"></div>
+        </div>
+
+        <!-- تب اختلاف -->
+        <div id="diff-tab" class="tab-content" style="display:none;">
+            <h4>تاریخ اول:</h4>
+            <label>نوع تاریخ:</label><select id="type1">
+    <option value="j">شمسی</option>
+    <option value="g">میلادی</option>
+    <option value="h">قمری</option>
+</select>
+            <label>سال:</label><input type="number" id="y1" maxlength="4" oninput="if(this.value.length>4)this.value=this.value.slice(0,4)">
+            <label>ماه:</label><input type="number" id="m1">
+            <label>روز:</label><input type="number" id="d1">
+
+            <h4>تاریخ دوم:</h4>
+            <label>نوع تاریخ:</label><select id="type2">
+    <option value="j">شمسی</option>
+    <option value="g">میلادی</option>
+    <option value="h">قمری</option>
+</select>
+            <label>سال:</label><input type="number" id="y2" maxlength="4" oninput="if(this.value.length>4)this.value=this.value.slice(0,4)">
+            <label>ماه:</label><input type="number" id="m2">
+            <label>روز:</label><input type="number" id="d2">
+
+            <button onclick="calculateDiff()">محاسبه اختلاف</button>
+            <div class="result" id="outDiff"></div>
+        </div>
+
+        <!-- تب رویداد -->
+        <div id="events-tab" class="tab-content" style="display:none;">
+            <h4>تاریخ بازه:</h4>
+            <label>نوع تاریخ ورودی:</label>
+            <select id="inputType">
+  <option value="gregorian">میلادی</option>
+  <option value="jalali">شمسی (ایران)</option>
+</select>
+
+            <label>تاریخ شروع (YYYY-MM-DD):</label>
+            <div class="date-box">
+                <label>تاریخ شروع</label>
+                <div class="date-inputs">
+                    <input type="text" id="startDay" placeholder="روز" maxlength="2">
+                    <input type="text" id="startMonth" placeholder="ماه" maxlength="2">
+                    <input type="text" id="startYear" placeholder="سال" maxlength="4">
+                </div>
+            </div>
+
+            <label>تاریخ پایان (YYYY-MM-DD):</label>
+            <div class="date-box">
+                <label>تاریخ پایان</label>
+                <div class="date-inputs">
+                    <input type="text" id="endDay" placeholder="روز" maxlength="2">
+                    <input type="text" id="endMonth" placeholder="ماه" maxlength="2">
+                    <input type="text" id="endYear" placeholder="سال" maxlength="4">
+                </div>
+            </div>
+
+            <button onclick="showEvents()">نمایش رویدادها</button>
+            <div class="result" id="outEvents"></div>
+        </div>
+
+        <div style="text-align:center; margin-top:30px;">
+            <button onclick="window.location.href='bmi.html'" style="background:#1e88e5; color:#fff; padding:12px 26px; border:none; border-radius:8px; font-size:16px; cursor:pointer;">
+        رفتن به صفحه BMI
+    </button>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/gh/mohamadhpp/IRPersianCalendar@latest/IRPersianCalendar.min.js"></script>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
